@@ -1,0 +1,24 @@
+{
+  "name": "estoque",
+  "version": "1.0.0",
+  "description": "",
+  "main": "api.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BrenddaPereiraCarille/estoque.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/BrenddaPereiraCarille/estoque/issues"
+  },
+  "homepage": "https://github.com/BrenddaPereiraCarille/estoque#readme",
+  "devDependencies": {
+    "jest": "^30.5.2"
+  }
+}
