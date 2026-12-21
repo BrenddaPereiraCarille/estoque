@@ -39,6 +39,40 @@ function criarProduto(dados, produtosExistentes) {
   };
 }
 
+function registrarMovimentacao(produto, { tipo, quantidade, observacao = "" }) {
+  if (tipo !== "entrada" && tipo !== "saida") {
+    throw new Error("Tipo de movimentação inválido");
+  }
+
+  if (!(quantidade > 0)) {
+    throw new Error("Quantidade deve ser maior que zero");
+  }
+
+  if (!Number.isInteger(quantidade)) {
+    throw new Error("Quantidade deve ser um número inteiro");
+  }
+
+  if (tipo === "saida" && quantidade > produto.saldo) {
+    throw new Error("Saldo insuficiente para esta saída");
+  }
+
+  const saldoApos =
+    tipo === "entrada" ? produto.saldo + quantidade : produto.saldo - quantidade;
+
+  return {
+    produto: { ...produto, saldo: saldoApos },
+    movimentacao: {
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      produtoId: produto.id,
+      tipo,
+      quantidade,
+      saldoApos,
+      observacao,
+      data: new Date().toISOString(),
+    },
+  };
+}
+
 if (typeof module !== "undefined") {
-  module.exports = { criarProduto };
+  module.exports = { criarProduto, registrarMovimentacao };
 }
