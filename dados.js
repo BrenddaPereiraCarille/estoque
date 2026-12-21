@@ -1,0 +1,44 @@
+function criarProduto(dados, produtosExistentes) {
+  const nome = (dados.nome ?? "").trim();
+  const codigo = (dados.codigo ?? "").trim();
+
+  if (nome === "") {
+    throw new Error("Nome é obrigatório");
+  }
+
+  if (codigo === "") {
+    throw new Error("Código é obrigatório");
+  }
+
+  if (!(dados.preco > 0)) {
+    throw new Error("Preço deve ser maior que zero");
+  }
+
+  if ((dados.quantidadeMinima ?? 0) < 0) {
+    throw new Error("Quantidade mínima não pode ser negativa");
+  }
+
+  const codigoEmUso = produtosExistentes.some(
+    (produto) => produto.codigo.toLowerCase() === codigo.toLowerCase()
+  );
+
+  if (codigoEmUso) {
+    throw new Error("Já existe produto com este código");
+  }
+
+  return {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+    nome,
+    codigo,
+    categoria: dados.categoria ?? "",
+    preco: dados.preco,
+    quantidadeMinima: dados.quantidadeMinima ?? 0,
+    saldo: 0,
+    ativo: true,
+    criadoEm: new Date().toISOString(),
+  };
+}
+
+if (typeof module !== "undefined") {
+  module.exports = { criarProduto };
+}
