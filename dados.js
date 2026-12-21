@@ -73,6 +73,12 @@ function registrarMovimentacao(produto, { tipo, quantidade, observacao = "" }) {
   };
 }
 
+function produtosEmAlerta(produtos) {
+  return produtos.filter(
+    (produto) => produto.ativo && produto.saldo < produto.quantidadeMinima
+  );
+}
+
 if (typeof module !== "undefined") {
-  module.exports = { criarProduto, registrarMovimentacao };
+  module.exports = { criarProduto, registrarMovimentacao, produtosEmAlerta };
 }
