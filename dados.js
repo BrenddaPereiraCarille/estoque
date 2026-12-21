@@ -79,6 +79,33 @@ function produtosEmAlerta(produtos) {
   );
 }
 
+function normalizarTexto(texto) {
+  return texto
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+function buscarProdutos(produtos, termo) {
+  const busca = normalizarTexto(termo);
+
+  if (busca === "") {
+    return produtos;
+  }
+
+  return produtos.filter(
+    (produto) =>
+      normalizarTexto(produto.nome).includes(busca) ||
+      normalizarTexto(produto.codigo).includes(busca)
+  );
+}
+
 if (typeof module !== "undefined") {
-  module.exports = { criarProduto, registrarMovimentacao, produtosEmAlerta };
+  module.exports = {
+    criarProduto,
+    registrarMovimentacao,
+    produtosEmAlerta,
+    buscarProdutos,
+  };
 }
