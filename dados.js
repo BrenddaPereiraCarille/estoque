@@ -151,6 +151,14 @@ function desativarProduto(produto) {
   return { ...produto, ativo: false };
 }
 
+function valorTotalEstoque(produtos) {
+  const total = produtos
+    .filter((produto) => produto.ativo)
+    .reduce((soma, produto) => soma + produto.preco * produto.saldo, 0);
+
+  return Math.round(total * 100) / 100;
+}
+
 if (typeof module !== "undefined") {
   module.exports = {
     criarProduto,
@@ -160,5 +168,6 @@ if (typeof module !== "undefined") {
     historicoDoProduto,
     editarProduto,
     desativarProduto,
+    valorTotalEstoque,
   };
 }
