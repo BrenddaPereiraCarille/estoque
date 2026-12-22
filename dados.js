@@ -101,6 +101,56 @@ function buscarProdutos(produtos, termo) {
   );
 }
 
+function historicoDoProduto(movimentacoes, produtoId) {
+  return movimentacoes
+    .filter((movimentacao) => movimentacao.produtoId === produtoId)
+    .sort((a, b) => new Date(b.data) - new Date(a.data));
+}
+
+function editarProduto(produto, alteracoes) {
+  if ("saldo" in alteracoes) {
+    throw new Error("Saldo só pode ser alterado por entradas e saídas");
+  }
+
+  const campos = {};
+
+  if (alteracoes.nome !== undefined) {
+    const nome = alteracoes.nome.trim();
+
+    if (nome === "") {
+      throw new Error("Nome é obrigatório");
+    }
+
+    campos.nome = nome;
+  }
+
+  if (alteracoes.categoria !== undefined) {
+    campos.categoria = alteracoes.categoria;
+  }
+
+  if (alteracoes.preco !== undefined) {
+    if (!(alteracoes.preco > 0)) {
+      throw new Error("Preço deve ser maior que zero");
+    }
+
+    campos.preco = alteracoes.preco;
+  }
+
+  if (alteracoes.quantidadeMinima !== undefined) {
+    if (alteracoes.quantidadeMinima < 0) {
+      throw new Error("Quantidade mínima não pode ser negativa");
+    }
+
+    campos.quantidadeMinima = alteracoes.quantidadeMinima;
+  }
+
+  return { ...produto, ...campos };
+}
+
+function desativarProduto(produto) {
+  return { ...produto, ativo: false };
+}
+
 if (typeof module !== "undefined") {
   module.exports = {
     criarProduto,
@@ -108,11 +158,7 @@ if (typeof module !== "undefined") {
     produtosEmAlerta,
     buscarProdutos,
     historicoDoProduto,
+    editarProduto,
+    desativarProduto,
   };
-}
-
-function historicoDoProduto(movimentacoes, produtoId) {
-  return movimentacoes
-    .filter((movimentacao) => movimentacao.produtoId === produtoId)
-    .sort((a, b) => new Date(b.data) - new Date(a.data));
 }
