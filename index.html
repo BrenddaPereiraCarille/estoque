@@ -104,7 +104,24 @@
               </div>
             </form>
           </section>
-
+         <section id="formulario-movimentacao" class="formulario" aria-labelledby="titulo-movimentacao" hidden>
+            <h2 id="titulo-movimentacao">Movimentação</h2>
+            <form id="form-movimentacao" novalidate>
+              <label>
+                Quantidade
+                <input type="number" id="campo-quantidade" step="1" min="1">
+              </label>
+              <label>
+                Observação
+                <input type="text" id="campo-observacao">
+              </label>
+              <p id="erro-movimentacao" role="alert"></p>
+              <div class="acoes-formulario">
+                <button type="submit">Confirmar</button>
+                <button type="button" id="cancelar-movimentacao">Cancelar</button>
+              </div>
+            </form>
+          </section>
           <p id="aviso" role="status" aria-live="polite"></p>
 
           <section aria-labelledby="titulo-lista">
@@ -120,5 +137,6 @@
   <script src="dados.js"></script>
   <script src="armazenamento.js"></script>
   <script src="ui.js"></script>
+  <script src="movimentacao.js"></script>
 </body>
 </html>
