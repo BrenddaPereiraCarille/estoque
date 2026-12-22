@@ -269,3 +269,23 @@ function aplicarMovimentacao(estado, produtoId, dados) {
 if (typeof module !== "undefined") {
   module.exports.aplicarMovimentacao = aplicarMovimentacao;
 }
+
+
+function desativarNoEstado(estado, produtoId) {
+  const produto = estado.produtos.find((item) => item.id === produtoId);
+
+  if (!produto) {
+    throw new Error("Produto não encontrado");
+  }
+
+  const atualizado = desativarProduto(produto);
+
+  return {
+    ...estado,
+    produtos: estado.produtos.map((item) => (item.id === produtoId ? atualizado : item)),
+  };
+}
+
+if (typeof module !== "undefined") {
+  module.exports.desativarNoEstado = desativarNoEstado;
+}

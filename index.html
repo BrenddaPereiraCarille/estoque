@@ -122,6 +122,21 @@
               </div>
             </form>
           </section>
+         
+           <section id="detalhe-produto" class="formulario" aria-labelledby="titulo-detalhe" hidden>
+            <h2 id="titulo-detalhe">Detalhe</h2>
+            <div class="detalhe-corpo">
+              <dl id="dados-detalhe"></dl>
+              <h3>Histórico de movimentações</h3>
+              <ul id="historico-detalhe"></ul>
+              <p id="sem-historico" hidden>Nenhuma movimentação registrada.</p>
+              <div class="acoes-formulario">
+                <button type="button" id="desativar-produto">Desativar produto</button>
+                <button type="button" id="fechar-detalhe">Fechar</button>
+              </div>
+            </div>
+          </section>
+
           <p id="aviso" role="status" aria-live="polite"></p>
 
           <section aria-labelledby="titulo-lista">
@@ -138,5 +153,6 @@
   <script src="armazenamento.js"></script>
   <script src="ui.js"></script>
   <script src="movimentacao.js"></script>
+  <script src="detalhe.js"></script>
 </body>
 </html>

@@ -699,3 +699,39 @@ html {
 .formulario label:first-of-type input {
   max-width: none;
 }
+
+
+.detalhe-corpo {
+  padding: 1.5rem;
+}
+
+#dados-detalhe {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.6rem 1.5rem;
+  margin: 0 0 1.25rem;
+}
+
+#dados-detalhe dt {
+  font-weight: 600;
+  color: #475569;
+}
+
+#dados-detalhe dd {
+  margin: 0;
+  color: #0f172a;
+}
+
+.detalhe-corpo h3 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1rem;
+}
+
+#historico-detalhe {
+  padding-left: 1.2rem;
+  margin: 0 0 1rem;
+}
+
+#historico-detalhe li {
+  margin-bottom: 0.35rem;
+}
