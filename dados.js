@@ -248,3 +248,24 @@ if (typeof module !== "undefined") {
     valorPorCategoria,
   };
 }
+
+
+function aplicarMovimentacao(estado, produtoId, dados) {
+  const produto = estado.produtos.find((item) => item.id === produtoId);
+
+  if (!produto) {
+    throw new Error("Produto não encontrado");
+  }
+
+  const { produto: atualizado, movimentacao } = registrarMovimentacao(produto, dados);
+
+  return {
+    ...estado,
+    produtos: estado.produtos.map((item) => (item.id === produtoId ? atualizado : item)),
+    movimentacoes: [...estado.movimentacoes, movimentacao],
+  };
+}
+
+if (typeof module !== "undefined") {
+  module.exports.aplicarMovimentacao = aplicarMovimentacao;
+}
