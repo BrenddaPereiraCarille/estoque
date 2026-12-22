@@ -159,6 +159,32 @@ function valorTotalEstoque(produtos) {
   return Math.round(total * 100) / 100;
 }
 
+function serializarEstado(estado) {
+  return JSON.stringify(estado);
+}
+
+function desserializarEstado(texto) {
+  const vazio = { produtos: [], movimentacoes: [] };
+
+  if (texto === null || texto === undefined) {
+    return { estado: vazio, erro: null };
+  }
+
+  try {
+    const dados = JSON.parse(texto);
+
+    return {
+      estado: {
+        produtos: dados.produtos ?? [],
+        movimentacoes: dados.movimentacoes ?? [],
+      },
+      erro: null,
+    };
+  } catch {
+    return { estado: vazio, erro: "Não foi possível ler os dados salvos" };
+  }
+}
+
 if (typeof module !== "undefined") {
   module.exports = {
     criarProduto,
@@ -169,5 +195,7 @@ if (typeof module !== "undefined") {
     editarProduto,
     desativarProduto,
     valorTotalEstoque,
+    serializarEstado,
+    desserializarEstado,
   };
 }
