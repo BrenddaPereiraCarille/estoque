@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle de Estoque</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="menu-lateral" id="menu">
+      <div class="cabecalho-menu">
+        <button type="button" id="alternar-menu" class="botao-menu" aria-expanded="true" aria-controls="menu" aria-label="Mostrar ou ocultar menu">☰</button>
+        <p class="titulo-menu">Menu</p>
+      </div>
+      <nav aria-label="Principal">
+        <a href="#estoque" data-tela="estoque" class="ativo"><span class="icone" aria-hidden="true">📦</span> Estoque</a>
+        <a href="#painel" data-tela="painel"><span class="icone" aria-hidden="true">📊</span> Painel</a>
+        <a href="#estoque" data-tela="estoque"><span class="icone" aria-hidden="true">➕</span> Novo produto</a>
+        <a href="#painel" data-tela="painel"><span class="icone" aria-hidden="true">🔔</span> Alertas</a>
+      </nav>
+    </aside>
+
+    <div class="conteudo">
+      <header class="topo">
+        <h1>Controle de Estoque</h1>
+      </header>
+
+      <main>
+        <section id="painel" aria-labelledby="titulo-painel">
+          <h2 id="titulo-painel">Painel</h2>
+
+          <div class="cards-resumo">
+            <article class="card-resumo">
+              <span>Valor em estoque</span>
+              <strong id="resumo-valor">R$ 0,00</strong>
+            </article>
+            <article class="card-resumo">
+              <span>Produtos ativos</span>
+              <strong id="resumo-ativos">0</strong>
+            </article>
+            <article class="card-resumo">
+              <span>Abaixo do mínimo</span>
+              <strong id="resumo-alerta">0</strong>
+            </article>
+            <article class="card-resumo">
+              <span>Movimentações (7 dias)</span>
+              <strong id="resumo-movimentacoes">0</strong>
+            </article>
+          </div>
+
+          <div class="graficos">
+            <section class="grafico-caixa" aria-labelledby="titulo-saldo">
+              <h3 id="titulo-saldo">Saldo por produto</h3>
+              <div id="grafico-saldo"></div>
+            </section>
+
+            <section class="grafico-caixa" aria-labelledby="titulo-categoria">
+              <h3 id="titulo-categoria">Valor por categoria</h3>
+              <div class="rosca-area">
+                <div id="rosca" aria-hidden="true"></div>
+                <ul id="legenda"></ul>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section id="estoque" aria-label="Estoque">
+          <section class="cabecalho-busca" aria-label="Busca e ações">
+            <label>
+              Buscar produto
+              <input type="search" id="busca" placeholder="Nome ou código">
+            </label>
+            <button type="button" id="novo-produto" disabled>+ Novo produto</button>
+          </section>
+
+          <p id="aviso" role="status" aria-live="polite"></p>
+
+          <section aria-labelledby="titulo-lista">
+            <h2 id="titulo-lista">Produtos</h2>
+            <ul id="lista-produtos"></ul>
+            <p id="sem-resultados" hidden></p>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="dados.js"></script>
+  <script src="armazenamento.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

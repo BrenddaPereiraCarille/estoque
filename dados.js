@@ -185,6 +185,52 @@ function desserializarEstado(texto) {
   }
 }
 
+function resumoPainel(produtos, movimentacoes, agora = new Date()) {
+  const ativos = produtos.filter((produto) => produto.ativo);
+  const fimDoPeriodo = agora.getTime();
+  const inicioDoPeriodo = fimDoPeriodo - 7 * 24 * 60 * 60 * 1000;
+
+  const recentes = movimentacoes.filter((movimentacao) => {
+    const momento = new Date(movimentacao.data).getTime();
+    return momento >= inicioDoPeriodo && momento <= fimDoPeriodo;
+  });
+
+  return {
+    valorTotal: valorTotalEstoque(produtos),
+    produtosAtivos: ativos.length,
+    emAlerta: ativos.filter((produto) => produto.saldo < produto.quantidadeMinima)
+      .length,
+    movimentacoesUltimos7Dias: recentes.length,
+  };
+}
+
+function saldoPorProduto(produtos) {
+  return produtos
+    .filter((produto) => produto.ativo)
+    .map((produto) => ({
+      nome: produto.nome,
+      saldo: produto.saldo,
+      quantidadeMinima: produto.quantidadeMinima,
+    }))
+    .sort((a, b) => b.saldo - a.saldo);
+}
+
+function valorPorCategoria(produtos) {
+  const totais = {};
+
+  for (const produto of produtos.filter((item) => item.ativo)) {
+    const categoria = produto.categoria || "Sem categoria";
+    totais[categoria] = (totais[categoria] ?? 0) + produto.preco * produto.saldo;
+  }
+
+  return Object.entries(totais)
+    .map(([categoria, valor]) => ({
+      categoria,
+      valor: Math.round(valor * 100) / 100,
+    }))
+    .sort((a, b) => b.valor - a.valor);
+}
+
 if (typeof module !== "undefined") {
   module.exports = {
     criarProduto,
@@ -197,5 +243,8 @@ if (typeof module !== "undefined") {
     valorTotalEstoque,
     serializarEstado,
     desserializarEstado,
+    resumoPainel,
+    saldoPorProduto,
+    valorPorCategoria,
   };
 }
