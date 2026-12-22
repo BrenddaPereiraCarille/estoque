@@ -554,3 +554,148 @@ html {
   background: transparent;
   box-shadow: none;
 }
+
+
+.formulario {
+  max-width: 560px;
+  margin-top: 1rem;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.formulario h2 {
+  margin-top: 0;
+}
+
+.formulario form {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.formulario input {
+  width: 100%;
+}
+
+#erro-formulario {
+  min-height: 1.2rem;
+  margin: 0;
+  font-weight: 600;
+  color: #b91c1c;
+}
+
+.acoes-formulario {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.acoes-formulario button {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 10px;
+  background: #334155;
+  color: #fff;
+  cursor: pointer;
+}
+
+.acoes-formulario button[type="button"] {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.formulario label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.formulario input {
+  font-weight: 400;
+  font-size: 1rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #fff;
+  color: #0f172a;
+}
+
+.formulario input:focus {
+  outline: 2px solid #334155;
+  outline-offset: 2px;
+  border-color: #334155;
+}
+
+.formulario input:disabled {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.formulario form {
+  gap: 1.1rem;
+}
+
+.acoes-formulario {
+  margin-top: 0.4rem;
+}
+
+.formulario {
+  max-width: 720px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.formulario h2 {
+  margin: 0;
+  padding: 1.1rem 1.5rem;
+  font-size: 1.15rem;
+  background: #0f172a;
+  color: #fff;
+}
+
+.formulario form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.25rem;
+  padding: 1.5rem;
+}
+
+.formulario label:first-of-type,
+#erro-formulario,
+.acoes-formulario {
+  grid-column: 1 / -1;
+}
+
+#erro-formulario {
+  min-height: 0;
+}
+
+.acoes-formulario {
+  justify-content: flex-end;
+  padding-top: 0.5rem;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 1rem;
+}
+
+@media (max-width: 600px) {
+  .formulario form {
+    grid-template-columns: 1fr;
+  }
+}
+
+.formulario label:first-of-type input {
+  max-width: 320px;
+}
+
+.formulario label:first-of-type {
+  grid-column: auto;
+}
+
+.formulario label:first-of-type input {
+  max-width: none;
+}

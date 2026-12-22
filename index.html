@@ -71,7 +71,38 @@
               Buscar produto
               <input type="search" id="busca" placeholder="Nome ou código">
             </label>
-            <button type="button" id="novo-produto" disabled>+ Novo produto</button>
+            <button type="button" id="novo-produto">+ Novo produto</button>
+          </section>
+
+          <section id="formulario-produto" class="formulario" aria-labelledby="titulo-formulario" hidden>
+            <h2 id="titulo-formulario">Novo produto</h2>
+            <form id="form-produto" novalidate>
+              <label>
+                Nome
+                <input type="text" id="campo-nome" required>
+              </label>
+              <label>
+                Código
+                <input type="text" id="campo-codigo" required>
+              </label>
+              <label>
+                Categoria
+                <input type="text" id="campo-categoria">
+              </label>
+              <label>
+                Preço (R$)
+                <input type="number" id="campo-preco" step="0.01" min="0">
+              </label>
+              <label>
+                Quantidade mínima
+                <input type="number" id="campo-minimo" step="1" min="0" value="0">
+              </label>
+              <p id="erro-formulario" role="alert"></p>
+              <div class="acoes-formulario">
+                <button type="submit">Salvar</button>
+                <button type="button" id="cancelar-formulario">Cancelar</button>
+              </div>
+            </form>
           </section>
 
           <p id="aviso" role="status" aria-live="polite"></p>

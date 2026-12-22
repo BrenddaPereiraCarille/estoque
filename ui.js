@@ -3,11 +3,23 @@ const elementos = {
   lista: document.getElementById("lista-produtos"),
   aviso: document.getElementById("aviso"),
   semResultados: document.getElementById("sem-resultados"),
+  novoProduto: document.getElementById("novo-produto"),
+  formulario: document.getElementById("formulario-produto"),
+  tituloFormulario: document.getElementById("titulo-formulario"),
+  form: document.getElementById("form-produto"),
+  campoNome: document.getElementById("campo-nome"),
+  campoCodigo: document.getElementById("campo-codigo"),
+  campoCategoria: document.getElementById("campo-categoria"),
+  campoPreco: document.getElementById("campo-preco"),
+  campoMinimo: document.getElementById("campo-minimo"),
+  erroFormulario: document.getElementById("erro-formulario"),
+  cancelarFormulario: document.getElementById("cancelar-formulario"),
 };
 
 const BOTOES = [
   { rotulo: "Entrada", acao: "entrada" },
   { rotulo: "Saída", acao: "saida" },
+  { rotulo: "Editar", acao: "editar" },
   { rotulo: "Detalhe", acao: "detalhe" },
 ];
 
@@ -17,6 +29,7 @@ const botaoMenu = document.getElementById("alternar-menu");
 const layout = document.querySelector(".layout");
 
 let estado = { produtos: [], movimentacoes: [] };
+let produtoEmEdicao = null;
 
 function mostrarAviso(texto) {
   elementos.aviso.textContent = texto ?? "";
@@ -90,6 +103,69 @@ function render() {
     ativos.length === 0
       ? "Nenhum produto cadastrado ainda. Use o botão + Novo produto para começar."
       : "Nenhum produto encontrado com essa busca.";
+}
+
+function abrirFormulario(produto = null) {
+  produtoEmEdicao = produto;
+
+  elementos.erroFormulario.textContent = "";
+  elementos.tituloFormulario.textContent = produto ? "Editar produto" : "Novo produto";
+  elementos.campoNome.value = produto?.nome ?? "";
+  elementos.campoCodigo.value = produto?.codigo ?? "";
+  elementos.campoCodigo.disabled = produto !== null;
+  elementos.campoCategoria.value = produto?.categoria ?? "";
+  elementos.campoPreco.value = produto?.preco ?? "";
+  elementos.campoMinimo.value = produto?.quantidadeMinima ?? 0;
+  elementos.formulario.hidden = false;
+  elementos.campoNome.focus();
+}
+
+function fecharFormulario() {
+  produtoEmEdicao = null;
+  elementos.campoCodigo.disabled = false;
+  elementos.formulario.hidden = true;
+}
+
+function lerFormulario() {
+  return {
+    nome: elementos.campoNome.value,
+    codigo: elementos.campoCodigo.value,
+    categoria: elementos.campoCategoria.value,
+    preco: Number(elementos.campoPreco.value),
+    quantidadeMinima: Number(elementos.campoMinimo.value || 0),
+  };
+}
+
+function salvarFormulario(evento) {
+  evento.preventDefault();
+  const dados = lerFormulario();
+
+  try {
+    if (produtoEmEdicao) {
+      const { nome, categoria, preco, quantidadeMinima } = dados;
+      const atualizado = editarProduto(produtoEmEdicao, {
+        nome,
+        categoria,
+        preco,
+        quantidadeMinima,
+      });
+
+      estado.produtos = estado.produtos.map((produto) =>
+        produto.id === atualizado.id ? atualizado : produto
+      );
+    } else {
+      const novo = criarProduto(dados, estado.produtos);
+      estado.produtos = [...estado.produtos, novo];
+    }
+  } catch (erro) {
+    elementos.erroFormulario.textContent = erro.message;
+    return;
+  }
+
+  mostrarAviso(salvarEstado(estado));
+  fecharFormulario();
+  atualizarPainel();
+  render();
 }
 
 function atualizarResumo() {
@@ -203,6 +279,23 @@ function iniciar() {
   mostrarAviso(erro);
 
   elementos.busca.addEventListener("input", render);
+  elementos.novoProduto.addEventListener("click", () => abrirFormulario(null));
+  elementos.form.addEventListener("submit", salvarFormulario);
+  elementos.cancelarFormulario.addEventListener("click", fecharFormulario);
+
+  elementos.lista.addEventListener("click", (evento) => {
+    const botao = evento.target.closest("button[data-acao]");
+
+    if (!botao) {
+      return;
+    }
+
+    const produto = estado.produtos.find((item) => item.id === botao.dataset.produtoId);
+
+    if (botao.dataset.acao === "editar" && produto) {
+      abrirFormulario(produto);
+    }
+  });
 
   botaoMenu.addEventListener("click", () => {
     const recolhido = layout.classList.toggle("menu-recolhido");
@@ -214,8 +307,6 @@ function iniciar() {
 }
 
 iniciar();
-
-
 
 const telas = {
   painel: document.getElementById("painel"),
