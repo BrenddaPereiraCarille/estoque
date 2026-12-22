@@ -107,5 +107,12 @@ if (typeof module !== "undefined") {
     registrarMovimentacao,
     produtosEmAlerta,
     buscarProdutos,
+    historicoDoProduto,
   };
+}
+
+function historicoDoProduto(movimentacoes, produtoId) {
+  return movimentacoes
+    .filter((movimentacao) => movimentacao.produtoId === produtoId)
+    .sort((a, b) => new Date(b.data) - new Date(a.data));
 }
