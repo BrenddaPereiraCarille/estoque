@@ -17,7 +17,7 @@
         <a href="#estoque" data-tela="estoque" class="ativo"><span class="icone" aria-hidden="true">📦</span> Estoque</a>
         <a href="#painel" data-tela="painel"><span class="icone" aria-hidden="true">📊</span> Painel</a>
         <a href="#estoque" data-tela="estoque"><span class="icone" aria-hidden="true">➕</span> Novo produto</a>
-        <a href="#painel" data-tela="painel"><span class="icone" aria-hidden="true">🔔</span> Alertas</a>
+        <a href="#alertas" data-tela="alertas"><span class="icone" aria-hidden="true">🔔</span> Alertas</a>
       </nav>
     </aside>
 
@@ -146,6 +146,13 @@
           </section>
         </section>
       </main>
+          
+          <section id="alertas" aria-labelledby="titulo-alertas" hidden>
+          <h2 id="titulo-alertas">Alertas de estoque</h2>
+          <p>Produtos com saldo abaixo da quantidade mínima.</p>
+          <ul id="lista-alertas"></ul>
+          <p id="sem-alertas" hidden>Nenhum produto abaixo do mínimo.</p>
+        </section>
     </div>
   </div>
 
@@ -154,5 +161,6 @@
   <script src="ui.js"></script>
   <script src="movimentacao.js"></script>
   <script src="detalhe.js"></script>
+  <script src="alertas.js"></script>
 </body>
 </html>
