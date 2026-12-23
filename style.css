@@ -735,3 +735,8 @@ html {
 #historico-detalhe li {
   margin-bottom: 0.35rem;
 }
+
+
+.menu-lateral .titulo-menu {
+  color: #e2e8f0;
+}
