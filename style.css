@@ -773,6 +773,11 @@ html {
   border-radius: 12px;
 }
 
+
+#novo-produto {
+  display: none;
+}
+
 #lista-alertas span {
   color: #64748b;
 }

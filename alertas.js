@@ -50,3 +50,10 @@ linksDoMenu.forEach((link) => {
     }
   });
 });
+
+
+document.getElementById("link-novo-produto").addEventListener("click", () => {
+  fecharMovimentacao();
+  fecharDetalhe();
+  abrirFormulario(null);
+});
